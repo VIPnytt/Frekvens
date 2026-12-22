@@ -12,7 +12,7 @@ permissions:
 jobs:
   nodejs-wheel:
     name: Node.js wheel version
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
   
     outputs:
       version: ${{ steps.lock.outputs.version }}
@@ -30,7 +30,7 @@ jobs:
   nodejs:
     name: Node.js
     needs: nodejs-wheel
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-26.04
 
     strategy:
       fail-fast: false
@@ -49,7 +49,7 @@ jobs:
 
   python:
     name: Python
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-26.04
     steps:
       - name: End-of-Life
         uses: sindrel/endoflife-github-action@5f91adaabc542a346876290ff0f447c7bc355f99 # v1.0.3
