@@ -50,10 +50,6 @@ public:
     void begin() override;
     void handle() override;
     void onReceive(JsonObjectConst payload, std::string_view source) override;
-
-#if EXTENSION_MQTT
-    void onHomeAssistant(JsonDocument &discovery, std::string topic, std::string unique) override;
-#endif
 };
 
 #endif // EXTENSION_MESSAGE

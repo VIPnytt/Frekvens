@@ -170,7 +170,7 @@ Check out the [Microphone](https://github.com/VIPnytt/Frekvens/wiki/Microphone) 
 
 ## ✉️ MQTT
 
-API-endpoint. Bundled with Home Assistant integration, but can also be used independently.
+API-endpoint. Bundled with discovery packets for optional Home Assistant integration.
 
 Topic:
 

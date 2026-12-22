@@ -2,7 +2,6 @@
 
 #include "extensions/MessageExtension.h"
 
-#include "extensions/MqttExtension.h" // NOLINT(misc-include-cleaner)
 #include "services/DeviceService.h"
 #include "services/DisplayService.h"
 #include "services/FontsService.h" // NOLINT(misc-include-cleaner)
@@ -166,36 +165,5 @@ void MessageExtension::onReceive(JsonObjectConst payload, std::string_view sourc
         addMessage(payload["message"].as<std::string>());
     }
 }
-
-#if EXTENSION_MQTT
-/**
- * @brief Adds the message extension's active-state switch to Home Assistant discovery.
- *
- * @param discovery Home Assistant discovery document to update.
- * @param topic Base topic for the switch's commands and state.
- * @param unique Unique identifier prefix for the discovered component.
- */
-void MessageExtension::onHomeAssistant(JsonDocument &discovery, std::string topic, std::string unique)
-{
-    topic.append(name);
-    {
-        const std::string id{std::string(name).append("_active")};
-        JsonObject component{discovery[HomeAssistantAbbreviations::components][id].to<JsonObject>()};
-        component[HomeAssistantAbbreviations::command_template].set(R"({"active":{{value}}})");
-        component[HomeAssistantAbbreviations::command_topic].set(topic + "/set");
-        component[HomeAssistantAbbreviations::entity_category].set("config");
-        component[HomeAssistantAbbreviations::icon].set("mdi:remote-tv");
-        component[HomeAssistantAbbreviations::name].set(name);
-        component[HomeAssistantAbbreviations::payload_off].set("false");
-        component[HomeAssistantAbbreviations::payload_on].set("true");
-        component[HomeAssistantAbbreviations::platform].set("switch");
-        component[HomeAssistantAbbreviations::state_off].set("False");
-        component[HomeAssistantAbbreviations::state_on].set("True");
-        component[HomeAssistantAbbreviations::state_topic].set(topic);
-        component[HomeAssistantAbbreviations::unique_id].set(unique + id);
-        component[HomeAssistantAbbreviations::value_template].set("{{value_json.active}}");
-    }
-}
-#endif // EXTENSION_MQTT
 
 #endif // EXTENSION_MESSAGE
