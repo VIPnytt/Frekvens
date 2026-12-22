@@ -7,7 +7,7 @@ license = "MIT"
 classifiers = [
     "Private :: Do Not Upload",
 ]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 
 [project.urls]
 Homepage = "https://github.com/VIPnytt/Frekvens"

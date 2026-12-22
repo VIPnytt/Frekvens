@@ -48,7 +48,7 @@ jobs:
       - name: Set up uv
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
-          python-version: "3.10"
+          python-version: 3.11
           version: latest-known
 
       - name: PlatformIO build
@@ -96,7 +96,7 @@ jobs:
       - name: Set up uv
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
-          python-version: "3.10"
+          python-version: 3.11
           version: latest-known
 
       - name: PlatformIO build
@@ -172,7 +172,7 @@ jobs:
       - name: Set up uv
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
-          python-version: "3.10"
+          python-version: 3.11
           version: latest-known
 
       - name: PlatformIO build
@@ -294,7 +294,7 @@ jobs:
       - name: Set up uv
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
-          python-version: "3.10"
+          python-version: 3.11
           version: latest-known
 
       - name: PlatformIO build
