@@ -23,11 +23,6 @@ enhancement:
   - head-branch:
     - ^feat/
 
-extra:
-  - changed-files:
-    - any-glob-to-any-file:
-      - extra/**/*
-
 firmware:
   - changed-files:
     - any-glob-to-any-file:
