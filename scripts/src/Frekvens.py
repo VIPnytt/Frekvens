@@ -15,7 +15,6 @@ from .devices.IkeaFrekvens import IkeaFrekvens
 from .devices.IkeaObegransad import IkeaObegransad
 from .extensions.Ota import Ota
 from .extensions.WebApp import WebApp
-from .Extra import Extra
 from .Firmware import Firmware
 from .modes.Weather import Weather
 from .Tools import Tools
@@ -31,7 +30,6 @@ class Frekvens:
     deprecated: Deprecated
     dotenv: dict[str, str]
     env: Environment
-    extra: Extra
     firmware: Firmware | None = None
     ota: Ota | None = None
     partition: Partition
@@ -51,7 +49,6 @@ class Frekvens:
         self.dotenv = {key: (value if value is not None else "") for key, value in dotenv.dotenv_values(".env").items()}
         self.dependency = Dependency(self)
         self.deprecated = Deprecated(self)
-        self.extra = Extra(self)
         self.firmware = Firmware(self)
         self.partition = Partition(self)
         self.time = Time(self)
@@ -135,7 +132,6 @@ class Frekvens:
     def clean() -> None:
         """Remove generated files and directories from the project workspace."""
         Deprecated.clean()
-        Extra.clean()
         WebApp.clean()
         Tools.clean()
         for path in (

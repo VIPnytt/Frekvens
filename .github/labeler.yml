@@ -28,11 +28,6 @@ extra:
     - any-glob-to-any-file:
       - extra/**/*
 
-  - head-branch:
-    - ^dependabot/uv/fonttools-
-    - ^dependabot/uv/matplotlib-
-    - ^dependabot/uv/pillow-
-
 firmware:
   - changed-files:
     - any-glob-to-any-file:

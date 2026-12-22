@@ -27,5 +27,4 @@
 
 - [Development](https://github.com/VIPnytt/Frekvens/wiki/Development)
 - [Documentation overview](https://github.com/VIPnytt/Frekvens/tree/main/docs)
-- [Extra](https://github.com/VIPnytt/Frekvens/tree/main/extra)
 - [Partition tables](https://github.com/VIPnytt/Frekvens/tree/main/partitions)
