@@ -193,9 +193,12 @@ void ConnectivityService::connect(const char *ssid, const char *key)
  */
 void ConnectivityService::onConnected(arduino_event_id_t event)
 {
-    ESP_LOGD(name.data(), "Wi-Fi connected");             // NOLINT(cppcoreguidelines-pro-type-vararg,hicpp-vararg)
-    ESP_LOGV(name.data(), "RSSI %d dBm", WiFi.RSSI());    // NOLINT(cppcoreguidelines-pro-type-vararg,hicpp-vararg)
-    ESP_LOGI(name.data(), "Hostname " HOSTNAME ".local"); // NOLINT(cppcoreguidelines-pro-type-vararg,hicpp-vararg)
+    // NOLINTNEXTLINE(cppcoreguidelines-pro-type-vararg,hicpp-vararg)
+    ESP_LOGD(Connectivity.name.data(), "Wi-Fi connected");
+    // NOLINTNEXTLINE(cppcoreguidelines-pro-type-vararg,hicpp-vararg)
+    ESP_LOGV(Connectivity.name.data(), "RSSI %d dBm", WiFi.RSSI());
+    // NOLINTNEXTLINE(cppcoreguidelines-pro-type-vararg,hicpp-vararg)
+    ESP_LOGI(Connectivity.name.data(), "Hostname " HOSTNAME ".local");
 #ifndef WIFI_COUNTRY
     nvs_handle_t handle{};
     std::array<char, 3U> country{};
@@ -229,9 +232,10 @@ void ConnectivityService::onDisconnected(arduino_event_id_t event, arduino_event
         MDNS.end();
         Connectivity.mdns = false;
     }
-    ESP_LOGI(name.data(), "Wi-Fi disconnected"); // NOLINT(cppcoreguidelines-pro-type-vararg,hicpp-vararg)
-                                                 // NOLINTNEXTLINE(cppcoreguidelines-pro-type-vararg,hicpp-vararg)
-    ESP_LOGD(name.data(),
+    // NOLINTNEXTLINE(cppcoreguidelines-pro-type-vararg,hicpp-vararg)
+    ESP_LOGI(Connectivity.name.data(), "Wi-Fi disconnected");
+    // NOLINTNEXTLINE(cppcoreguidelines-pro-type-vararg,hicpp-vararg)
+    ESP_LOGD(Connectivity.name.data(),
              "Wi-Fi disconnect reason %s",
              WiFi.disconnectReasonName(static_cast<wifi_err_reason_t>(info.wifi_sta_disconnected.reason)));
 }
@@ -247,7 +251,7 @@ void ConnectivityService::onIPv4(arduino_event_id_t event, arduino_event_info_t 
     if (WiFi.STA.hasIP())
     {
         // NOLINTNEXTLINE(cppcoreguidelines-pro-type-vararg,hicpp-vararg)
-        ESP_LOGI(name.data(),
+        ESP_LOGI(Connectivity.name.data(),
                  "IPv4 %u.%u.%u.%u",
                  static_cast<unsigned>(info.got_ip.ip_info.ip.addr & 0xFFU),
                  static_cast<unsigned>((info.got_ip.ip_info.ip.addr >> 8U) & 0xFFU),
@@ -271,7 +275,7 @@ void ConnectivityService::onIPv6(arduino_event_id_t event, arduino_event_info_t 
     if (WiFi.STA.hasGlobalIPv6())
     {
         // NOLINTNEXTLINE(cppcoreguidelines-pro-type-vararg,hicpp-vararg)
-        ESP_LOGI(name.data(),
+        ESP_LOGI(Connectivity.name.data(),
                  "IPv6 %x:%x:%x:%x:%x:%x:%x:%x",
                  static_cast<unsigned>((__builtin_bswap32(info.got_ip6.ip6_info.ip.addr[0]) >> 16U) & 0xFFFFU),
                  static_cast<unsigned>(__builtin_bswap32(info.got_ip6.ip6_info.ip.addr[0]) & 0xFFFFU),
@@ -302,7 +306,7 @@ void ConnectivityService::onRoutable()
             doc["event"].set("connected");
             Device.transmit(doc.as<JsonObjectConst>(), Connectivity.name, false);
             // NOLINTNEXTLINE(cppcoreguidelines-pro-type-vararg,hicpp-vararg)
-            ESP_LOGD(name.data(), "terminating Wi-Fi hotspot");
+            ESP_LOGD(Connectivity.name.data(), "terminating Wi-Fi hotspot");
             Connectivity.dns.reset();
             WiFiClass::mode(wifi_mode_t::WIFI_MODE_STA);
         }
