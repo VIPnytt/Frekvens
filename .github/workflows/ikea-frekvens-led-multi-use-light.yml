@@ -19,7 +19,7 @@ jobs:
   default:
     name: Default
     needs: context
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
 
     strategy:
       matrix:
@@ -74,7 +74,7 @@ jobs:
   minimal:
     name: Minimal
     needs: context
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
 
     strategy:
       matrix:
@@ -130,7 +130,7 @@ jobs:
   typical:
     name: Typical
     needs: context
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
 
     strategy:
       matrix:
@@ -252,7 +252,7 @@ jobs:
   extensive:
     name: Extensive
     needs: context
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
 
     strategy:
       matrix:
