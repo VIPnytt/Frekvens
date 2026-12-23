@@ -37,7 +37,7 @@ scripts = [
     { include-group = "nodejs" },
     { include-group = "packaging" },
     "python-dotenv==1.2.4",
-    "tzdata==2026.4",
+    "tzdata==2026.6",
     "tzlocal==5.4.5",
 ]
 
