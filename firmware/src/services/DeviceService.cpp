@@ -196,7 +196,7 @@ void DeviceService::onReceive(JsonObjectConst payload, std::string_view source)
     {
         const std::string_view action{payload["action"].as<std::string_view>()};
         // Reboot
-        else if (action == "reboot")
+        if (action == "reboot")
         {
             reboot();
         }
