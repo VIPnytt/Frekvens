@@ -23,22 +23,17 @@ void DeviceService::begin()
     gpio_deep_sleep_hold_dis();
 #endif // SOC_GPIO_SUPPORT_HOLD_IO_IN_DSLP && !SOC_GPIO_SUPPORT_HOLD_SINGLE_IO_IN_DSLP
 #ifdef PIN_INT
+    gpio_hold_dis(static_cast<gpio_num_t>(PIN_INT));
     gpio_pullup_en(static_cast<gpio_num_t>(PIN_INT));
-    gpio_hold_en(static_cast<gpio_num_t>(PIN_INT));
 #endif // PIN_INT
 #ifdef PIN_SW1
+    gpio_hold_dis(static_cast<gpio_num_t>(PIN_SW1));
     gpio_pullup_en(static_cast<gpio_num_t>(PIN_SW1));
-    gpio_hold_en(static_cast<gpio_num_t>(PIN_SW1));
 #endif // PIN_SW1
 #ifdef PIN_SW2
+    gpio_hold_dis(static_cast<gpio_num_t>(PIN_SW2));
     gpio_pullup_en(static_cast<gpio_num_t>(PIN_SW2));
-    gpio_hold_en(static_cast<gpio_num_t>(PIN_SW2));
 #endif // PIN_SW2
-#if defined(PIN_INT) || defined(PIN_SW1) || defined(PIN_SW2)
-#if SOC_GPIO_SUPPORT_HOLD_IO_IN_DSLP && !SOC_GPIO_SUPPORT_HOLD_SINGLE_IO_IN_DSLP
-    gpio_deep_sleep_hold_en();
-#endif // SOC_GPIO_SUPPORT_HOLD_IO_IN_DSLP && !SOC_GPIO_SUPPORT_HOLD_SINGLE_IO_IN_DSLP
-#endif // defined(PIN_INT) || defined(PIN_SW1) || defined(PIN_SW2)
 #endif // SOC_PM_SUPPORT_EXT_WAKEUP || SOC_GPIO_SUPPORT_DEEPSLEEP_WAKEUP
 
 #if SOC_PM_SUPPORT_EXT_WAKEUP && CONFIG_IDF_TARGET_ESP32 && defined(PIN_INT) && defined(PIN_SW1)
@@ -152,7 +147,28 @@ void DeviceService::setPower(bool power)
     Extensions.WebSocket().server->closeAll();
 #endif
     WiFi.disconnect(true);
-    power ? ESP.restart() : esp_deep_sleep_start();
+    if (power)
+    {
+        ESP.restart();
+    }
+#if SOC_PM_SUPPORT_EXT_WAKEUP || SOC_GPIO_SUPPORT_DEEPSLEEP_WAKEUP
+    // Hold the pull-ups during deep sleep only, an RTC pad is latched as soon as the hold is enabled
+#ifdef PIN_INT
+    gpio_hold_en(static_cast<gpio_num_t>(PIN_INT));
+#endif // PIN_INT
+#ifdef PIN_SW1
+    gpio_hold_en(static_cast<gpio_num_t>(PIN_SW1));
+#endif // PIN_SW1
+#ifdef PIN_SW2
+    gpio_hold_en(static_cast<gpio_num_t>(PIN_SW2));
+#endif // PIN_SW2
+#if defined(PIN_INT) || defined(PIN_SW1) || defined(PIN_SW2)
+#if SOC_GPIO_SUPPORT_HOLD_IO_IN_DSLP && !SOC_GPIO_SUPPORT_HOLD_SINGLE_IO_IN_DSLP
+    gpio_deep_sleep_hold_en();
+#endif // SOC_GPIO_SUPPORT_HOLD_IO_IN_DSLP && !SOC_GPIO_SUPPORT_HOLD_SINGLE_IO_IN_DSLP
+#endif // defined(PIN_INT) || defined(PIN_SW1) || defined(PIN_SW2)
+#endif // SOC_PM_SUPPORT_EXT_WAKEUP || SOC_GPIO_SUPPORT_DEEPSLEEP_WAKEUP
+    esp_deep_sleep_start();
 }
 
 void DeviceService::restore()
