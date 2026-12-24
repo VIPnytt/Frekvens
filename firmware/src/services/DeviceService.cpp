@@ -18,113 +18,6 @@ void DeviceService::begin()
     vTaskDelay(INT8_MAX);
     ESP_LOGI(name.data(), "Frekvens " VERSION);    // NOLINT(cppcoreguidelines-pro-type-vararg,hicpp-vararg)
     ESP_LOGD(name.data(), MANUFACTURER " " MODEL); // NOLINT(cppcoreguidelines-pro-type-vararg,hicpp-vararg)
-#if SOC_PM_SUPPORT_EXT_WAKEUP || SOC_GPIO_SUPPORT_DEEPSLEEP_WAKEUP
-#if SOC_GPIO_SUPPORT_HOLD_IO_IN_DSLP && !SOC_GPIO_SUPPORT_HOLD_SINGLE_IO_IN_DSLP
-    gpio_deep_sleep_hold_dis();
-#endif // SOC_GPIO_SUPPORT_HOLD_IO_IN_DSLP && !SOC_GPIO_SUPPORT_HOLD_SINGLE_IO_IN_DSLP
-#ifdef PIN_INT
-    gpio_pullup_en(static_cast<gpio_num_t>(PIN_INT));
-    gpio_hold_en(static_cast<gpio_num_t>(PIN_INT));
-#endif // PIN_INT
-#ifdef PIN_SW1
-    gpio_pullup_en(static_cast<gpio_num_t>(PIN_SW1));
-    gpio_hold_en(static_cast<gpio_num_t>(PIN_SW1));
-#endif // PIN_SW1
-#ifdef PIN_SW2
-    gpio_pullup_en(static_cast<gpio_num_t>(PIN_SW2));
-    gpio_hold_en(static_cast<gpio_num_t>(PIN_SW2));
-#endif // PIN_SW2
-#if defined(PIN_INT) || defined(PIN_SW1) || defined(PIN_SW2)
-#if SOC_GPIO_SUPPORT_HOLD_IO_IN_DSLP && !SOC_GPIO_SUPPORT_HOLD_SINGLE_IO_IN_DSLP
-    gpio_deep_sleep_hold_en();
-#endif // SOC_GPIO_SUPPORT_HOLD_IO_IN_DSLP && !SOC_GPIO_SUPPORT_HOLD_SINGLE_IO_IN_DSLP
-#endif // defined(PIN_INT) || defined(PIN_SW1) || defined(PIN_SW2)
-#endif // SOC_PM_SUPPORT_EXT_WAKEUP || SOC_GPIO_SUPPORT_DEEPSLEEP_WAKEUP
-
-#if SOC_PM_SUPPORT_EXT_WAKEUP && CONFIG_IDF_TARGET_ESP32 && defined(PIN_INT) && defined(PIN_SW1)
-    esp_sleep_enable_ext0_wakeup(static_cast<gpio_num_t>(PIN_INT), LOW);
-    esp_sleep_enable_ext1_wakeup(1ULL << static_cast<unsigned>(PIN_SW1),
-                                 esp_sleep_ext1_wakeup_mode_t::ESP_EXT1_WAKEUP_ALL_LOW);
-#elif SOC_PM_SUPPORT_EXT_WAKEUP && CONFIG_IDF_TARGET_ESP32 && defined(PIN_INT) && defined(PIN_SW2)
-    esp_sleep_enable_ext0_wakeup(static_cast<gpio_num_t>(PIN_INT), LOW);
-    esp_sleep_enable_ext1_wakeup(1ULL << static_cast<unsigned>(PIN_SW2),
-                                 esp_sleep_ext1_wakeup_mode_t::ESP_EXT1_WAKEUP_ALL_LOW);
-#elif SOC_PM_SUPPORT_EXT_WAKEUP && CONFIG_IDF_TARGET_ESP32 && defined(PIN_SW1) && defined(PIN_SW2)
-    esp_sleep_enable_ext0_wakeup(static_cast<gpio_num_t>(PIN_SW1), LOW);
-    esp_sleep_enable_ext1_wakeup(1ULL << static_cast<unsigned>(PIN_SW2),
-                                 esp_sleep_ext1_wakeup_mode_t::ESP_EXT1_WAKEUP_ALL_LOW);
-#elif SOC_PM_SUPPORT_EXT_WAKEUP && defined(PIN_INT) && defined(PIN_SW1) && defined(PIN_SW2)
-    esp_sleep_enable_ext1_wakeup((1ULL << static_cast<unsigned>(PIN_INT)) | (1ULL << static_cast<unsigned>(PIN_SW1)) |
-                                     (1ULL << static_cast<unsigned>(PIN_SW2)),
-                                 esp_sleep_ext1_wakeup_mode_t::ESP_EXT1_WAKEUP_ANY_LOW);
-#elif SOC_PM_SUPPORT_EXT_WAKEUP && defined(PIN_INT) && defined(PIN_SW1)
-    esp_sleep_enable_ext1_wakeup((1ULL << static_cast<unsigned>(PIN_INT)) | (1ULL << static_cast<unsigned>(PIN_SW1)),
-                                 esp_sleep_ext1_wakeup_mode_t::ESP_EXT1_WAKEUP_ANY_LOW);
-#elif SOC_PM_SUPPORT_EXT_WAKEUP && defined(PIN_INT) && defined(PIN_SW2)
-    esp_sleep_enable_ext1_wakeup((1ULL << static_cast<unsigned>(PIN_INT)) | (1ULL << static_cast<unsigned>(PIN_SW2)),
-                                 esp_sleep_ext1_wakeup_mode_t::ESP_EXT1_WAKEUP_ANY_LOW);
-#elif SOC_PM_SUPPORT_EXT_WAKEUP && defined(PIN_SW1) && defined(PIN_SW2)
-    esp_sleep_enable_ext1_wakeup((1ULL << static_cast<unsigned>(PIN_SW1)) | (1ULL << static_cast<unsigned>(PIN_SW2)),
-                                 esp_sleep_ext1_wakeup_mode_t::ESP_EXT1_WAKEUP_ANY_LOW);
-#elif SOC_PM_SUPPORT_EXT_WAKEUP && defined(PIN_INT)
-    esp_sleep_enable_ext0_wakeup(static_cast<gpio_num_t>(PIN_INT), LOW);
-#elif SOC_PM_SUPPORT_EXT_WAKEUP && defined(PIN_SW1)
-    esp_sleep_enable_ext0_wakeup(static_cast<gpio_num_t>(PIN_SW1), LOW);
-#elif SOC_PM_SUPPORT_EXT_WAKEUP && defined(PIN_SW2)
-    esp_sleep_enable_ext0_wakeup(static_cast<gpio_num_t>(PIN_SW2), LOW);
-#elif SOC_GPIO_SUPPORT_HP_PERIPH_PD_SLEEP_WAKEUP && defined(PIN_INT) && defined(PIN_SW1) && defined(PIN_SW2)
-    esp_deep_sleep_enable_gpio_wakeup((1ULL << static_cast<unsigned>(PIN_INT)) |
-                                          (1ULL << static_cast<unsigned>(PIN_SW1)) |
-                                          (1ULL << static_cast<unsigned>(PIN_SW2)),
-                                      esp_sleep_gpio_wake_up_mode_t::ESP_GPIO_WAKEUP_GPIO_LOW);
-#elif SOC_GPIO_SUPPORT_HP_PERIPH_PD_SLEEP_WAKEUP && defined(PIN_INT) && defined(PIN_SW1)
-    esp_sleep_enable_gpio_wakeup_on_hp_periph_powerdown((1ULL << static_cast<unsigned>(PIN_INT)) |
-                                                            (1ULL << static_cast<unsigned>(PIN_SW1)),
-                                                        esp_sleep_gpio_wake_up_mode_t::ESP_GPIO_WAKEUP_GPIO_LOW);
-#elif SOC_GPIO_SUPPORT_HP_PERIPH_PD_SLEEP_WAKEUP && defined(PIN_INT) && defined(PIN_SW2)
-    esp_sleep_enable_gpio_wakeup_on_hp_periph_powerdown((1ULL << static_cast<unsigned>(PIN_INT)) |
-                                                            (1ULL << static_cast<unsigned>(PIN_SW2)),
-                                                        esp_sleep_gpio_wake_up_mode_t::ESP_GPIO_WAKEUP_GPIO_LOW);
-#elif SOC_GPIO_SUPPORT_HP_PERIPH_PD_SLEEP_WAKEUP && defined(PIN_SW1) && defined(PIN_SW2)
-    esp_sleep_enable_gpio_wakeup_on_hp_periph_powerdown((1ULL << static_cast<unsigned>(PIN_SW1)) |
-                                                            (1ULL << static_cast<unsigned>(PIN_SW2)),
-                                                        esp_sleep_gpio_wake_up_mode_t::ESP_GPIO_WAKEUP_GPIO_LOW);
-#elif SOC_GPIO_SUPPORT_HP_PERIPH_PD_SLEEP_WAKEUP && defined(PIN_INT)
-    esp_sleep_enable_gpio_wakeup_on_hp_periph_powerdown(1ULL << static_cast<unsigned>(PIN_INT),
-                                                        esp_sleep_gpio_wake_up_mode_t::ESP_GPIO_WAKEUP_GPIO_LOW);
-#elif SOC_GPIO_SUPPORT_HP_PERIPH_PD_SLEEP_WAKEUP && defined(PIN_SW1)
-    esp_sleep_enable_gpio_wakeup_on_hp_periph_powerdown(1ULL << static_cast<unsigned>(PIN_SW1),
-                                                        esp_sleep_gpio_wake_up_mode_t::ESP_GPIO_WAKEUP_GPIO_LOW);
-#elif SOC_GPIO_SUPPORT_HP_PERIPH_PD_SLEEP_WAKEUP && defined(PIN_SW2)
-    esp_sleep_enable_gpio_wakeup_on_hp_periph_powerdown(1ULL << static_cast<unsigned>(PIN_SW2),
-                                                        esp_sleep_gpio_wake_up_mode_t::ESP_GPIO_WAKEUP_GPIO_LOW);
-#elif SOC_GPIO_SUPPORT_DEEPSLEEP_WAKEUP && defined(PIN_INT) && defined(PIN_SW1) && defined(PIN_SW2)
-    esp_deep_sleep_enable_gpio_wakeup((1ULL << static_cast<unsigned>(PIN_INT)) |
-                                          (1ULL << static_cast<unsigned>(PIN_SW1)) |
-                                          (1ULL << static_cast<unsigned>(PIN_SW2)),
-                                      esp_deepsleep_gpio_wake_up_mode_t::ESP_GPIO_WAKEUP_GPIO_LOW);
-#elif SOC_GPIO_SUPPORT_DEEPSLEEP_WAKEUP && defined(PIN_INT) && defined(PIN_SW1)
-    esp_deep_sleep_enable_gpio_wakeup((1ULL << static_cast<unsigned>(PIN_INT)) |
-                                          (1ULL << static_cast<unsigned>(PIN_SW1)),
-                                      esp_deepsleep_gpio_wake_up_mode_t::ESP_GPIO_WAKEUP_GPIO_LOW);
-#elif SOC_GPIO_SUPPORT_DEEPSLEEP_WAKEUP && defined(PIN_INT) && defined(PIN_SW2)
-    esp_deep_sleep_enable_gpio_wakeup((1ULL << static_cast<unsigned>(PIN_INT)) |
-                                          (1ULL << static_cast<unsigned>(PIN_SW2)),
-                                      esp_deepsleep_gpio_wake_up_mode_t::ESP_GPIO_WAKEUP_GPIO_LOW);
-#elif SOC_GPIO_SUPPORT_DEEPSLEEP_WAKEUP && defined(PIN_SW1) && defined(PIN_SW2)
-    esp_deep_sleep_enable_gpio_wakeup((1ULL << static_cast<unsigned>(PIN_SW1)) |
-                                          (1ULL << static_cast<unsigned>(PIN_SW2)),
-                                      esp_deepsleep_gpio_wake_up_mode_t::ESP_GPIO_WAKEUP_GPIO_LOW);
-#elif SOC_GPIO_SUPPORT_DEEPSLEEP_WAKEUP && defined(PIN_INT)
-    esp_deep_sleep_enable_gpio_wakeup(1ULL << static_cast<unsigned>(PIN_INT),
-                                      esp_deepsleep_gpio_wake_up_mode_t::ESP_GPIO_WAKEUP_GPIO_LOW);
-#elif SOC_GPIO_SUPPORT_DEEPSLEEP_WAKEUP && defined(PIN_SW1)
-    esp_deep_sleep_enable_gpio_wakeup(1ULL << static_cast<unsigned>(PIN_SW1),
-                                      esp_deepsleep_gpio_wake_up_mode_t::ESP_GPIO_WAKEUP_GPIO_LOW);
-#elif SOC_GPIO_SUPPORT_DEEPSLEEP_WAKEUP && defined(PIN_SW2)
-    esp_deep_sleep_enable_gpio_wakeup(1ULL << static_cast<unsigned>(PIN_SW2),
-                                      esp_deepsleep_gpio_wake_up_mode_t::ESP_GPIO_WAKEUP_GPIO_LOW);
-#endif // SOC_PM_SUPPORT_EXT_WAKEUP && CONFIG_IDF_TARGET_ESP32 && defined(PIN_INT) && defined(PIN_SW1)
     if (!LittleFS.begin(false, "/littlefs", 1U, "littlefs"))
     {
         ESP_LOGE(name.data(), "Filesystem Image not found"); // NOLINT(cppcoreguidelines-pro-type-vararg,hicpp-vararg)
@@ -160,16 +53,14 @@ void DeviceService::handle()
 }
 
 /**
- * @brief Restarts the device or powers it off.
- *
- * @param power `true` to restart the device; `false` to enter deep sleep.
+ * @brief Restarts the device.
  */
-void DeviceService::setPower(bool power)
+void DeviceService::reboot()
 {
     // NOLINTNEXTLINE(cppcoreguidelines-pro-type-vararg,hicpp-vararg)
-    ESP_LOGI(name.data(), "%s...", power ? "rebooting" : "powering off");
+    ESP_LOGI(name.data(), "rebooting");
     JsonDocument doc{};
-    doc["event"].set(power ? "reboot" : "power");
+    doc["event"].set("reboot");
     Device.transmit(doc.as<JsonObjectConst>(), name, false);
     Modes.setActive(false);
     Display.setPower(false);
@@ -180,7 +71,7 @@ void DeviceService::setPower(bool power)
 #endif
     Extensions.WebSocket().server->closeAll();
     WiFi.disconnect(true);
-    power ? ESP.restart() : esp_deep_sleep_start();
+    ESP.restart();
 }
 
 void DeviceService::restore()
@@ -194,10 +85,6 @@ void DeviceService::restore()
 #endif
     Extensions.WebSocket().server->closeAll();
     WiFi.disconnect(true, true);
-    esp_sleep_disable_wakeup_source(ESP_SLEEP_WAKEUP_ALL);
-#if SOC_GPIO_SUPPORT_HOLD_IO_IN_DSLP && !SOC_GPIO_SUPPORT_HOLD_SINGLE_IO_IN_DSLP
-    gpio_deep_sleep_hold_dis();
-#endif // SOC_GPIO_SUPPORT_HOLD_IO_IN_DSLP && !SOC_GPIO_SUPPORT_HOLD_SINGLE_IO_IN_DSLP
     nvs_flash_erase();
     esp_deep_sleep_start();
 }
@@ -308,15 +195,10 @@ void DeviceService::onReceive(JsonObjectConst payload, std::string_view source)
     if (payload["action"].is<std::string_view>())
     {
         const std::string_view action{payload["action"].as<std::string_view>()};
-        // Power off
-        if (action == "power")
-        {
-            setPower(false);
-        }
         // Reboot
         else if (action == "reboot")
         {
-            setPower(true);
+            reboot();
         }
         // Restore
         else if (action == "restore")
