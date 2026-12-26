@@ -16,12 +16,6 @@
  */
 void ConnectivityService::configure()
 {
-#ifdef PIN_SW1
-    pinMode(PIN_SW1, INPUT_PULLUP);
-#endif // PIN_SW1
-#ifdef PIN_SW2
-    pinMode(PIN_SW2, INPUT_PULLUP);
-#endif // PIN_SW2
     WiFiClass::setHostname(HOSTNAME);
     WiFiClass::mode(wifi_mode_t::WIFI_MODE_STA);
     WiFi.enableIPv6();

@@ -47,16 +47,6 @@ Defaults to device model name if not set. Configure in [.env](https://github.com
 NAME='Frekvens' # optional
 ```
 
-**Power off:**
-
-API payload example:
-
-```json
-{
-    "action": "power"
-}
-```
-
 **Reboot:**
 
 API payload example:
