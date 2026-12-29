@@ -34,7 +34,7 @@ public:
     void begin();
     void handle();
 
-    void setPower(bool power);
+    void reboot();
     void restore();
 
     void transmit(JsonObjectConst payload, std::string_view source, bool retain = true);

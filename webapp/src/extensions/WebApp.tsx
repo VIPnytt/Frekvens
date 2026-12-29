@@ -14,7 +14,7 @@ import {
     MainThird as ConnectivityThird,
     SidebarThird as ConnectivityThirdSidebar,
 } from "../services/Connectivity";
-import { SidebarSecondaryComponent as DeviceSecondarySidebarComponent, DeviceVersion } from "../services/Device";
+import { DeviceVersion } from "../services/Device";
 import {
     Main as DisplayMain,
     DisplayPower,
@@ -130,7 +130,6 @@ const Secondary: Component = () => (
                             <SidebarSectionSecondary title={Device.MODEL}>
                                 <div class="space-y-3">
                                     <ConnectivitySecondarySidebarComponent />
-                                    <DeviceSecondarySidebarComponent />
                                     <DisplaySecondarySidebarComponent />
                                 </div>
                             </SidebarSectionSecondary>
