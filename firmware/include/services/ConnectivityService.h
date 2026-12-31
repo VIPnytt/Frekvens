@@ -20,6 +20,7 @@ private:
     WiFiMulti multi;
 
     void initStation();
+    void connect();
     void connect(const char *ssid, const char *key);
     void transmit();
 
