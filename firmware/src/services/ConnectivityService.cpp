@@ -81,7 +81,7 @@ void ConnectivityService::handle()
         }
         else if (WiFiClass::getMode() == wifi_mode_t::WIFI_MODE_STA)
         {
-            multi.run();
+            connect();
         }
     }
 }
@@ -140,7 +140,7 @@ void ConnectivityService::initStation()
     {
         multi.addAP(pair.key().c_str(), pair.value().as<const char *>());
     }
-    multi.run();
+    connect();
 }
 
 /**
@@ -166,6 +166,19 @@ void ConnectivityService::initHotspot()
 }
 
 /**
+ * @brief Connects to the strongest known Wi-Fi network, and tries hidden networks if none was found.
+ *
+ * Hidden networks are a fallback, as every known network is tried on each hidden access point in range.
+ */
+void ConnectivityService::connect()
+{
+    if (multi.run() != wl_status_t::WL_CONNECTED)
+    {
+        multi.run(5'000U, true);
+    }
+}
+
+/**
  * @brief Starts a strict connection attempt using the specified Wi-Fi credentials.
  *
  * @param ssid Wi-Fi network name.
@@ -180,7 +193,7 @@ void ConnectivityService::connect(const char *ssid, const char *key)
     multi.setStrictMode(true);
     multi.APlistClean();
     multi.addAP(ssid, key);
-    multi.run();
+    connect();
 }
 
 /**

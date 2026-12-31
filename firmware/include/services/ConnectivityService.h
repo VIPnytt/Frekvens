@@ -24,6 +24,7 @@ private:
 
     void initStation();
     void initHotspot();
+    void connect();
     void connect(const char *ssid, const char *key);
     void transmit();
 
