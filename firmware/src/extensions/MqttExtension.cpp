@@ -39,7 +39,7 @@ void MqttExtension::configure()
 /**
  * @brief Publishes the device's Home Assistant MQTT discovery configuration.
  */
-void MqttExtension::begin()
+void MqttExtension::discover()
 {
     const std::string topic{std::string("frekvens/" HOSTNAME "/")};
     const std::string unique{std::format("0x{:x}_", ESP.getEfuseMac())};
@@ -102,10 +102,25 @@ void MqttExtension::begin()
 void MqttExtension::handle()
 {
     client.loop();
+    if (discoverPending)
+    {
+        discoverPending = false;
+        discover();
+    }
     if (pending)
     {
         pending = false;
         transmit();
+    }
+    if (client.disconnected() && WiFi.isConnected() && (lastMillis == 0UL || millis() - lastMillis > UINT16_MAX))
+    {
+        lastMillis = millis();
+        if (client.queueSize() > static_cast<size_t>(INT8_MAX))
+        {
+            client.clearQueue();
+            ESP_LOGD(name.data(), "queue dropped"); // NOLINT(cppcoreguidelines-pro-type-vararg,hicpp-vararg)
+        }
+        client.connect();
     }
 }
 
@@ -153,6 +168,7 @@ void MqttExtension::onConnect(bool sessionPresent)
                    static_cast<uint8_t>(espMqttClientTypes::SubscribeReturncode::QOS1),
                    true,
                    "online");
+    discoverPending = true;
 }
 
 /**
@@ -244,6 +260,7 @@ void MqttExtension::onMessage(const espMqttClientTypes::MessageProperties &prope
  */
 void MqttExtension::onDisconnect(espMqttClientTypes::DisconnectReason reason)
 {
+    discoverPending = false;
     ESP_LOGD(name.data(), "disconnected"); // NOLINT(cppcoreguidelines-pro-type-vararg,hicpp-vararg)
     // NOLINTNEXTLINE(cppcoreguidelines-pro-type-vararg,hicpp-vararg)
     ESP_LOGV(name.data(), "%s", espMqttClientTypes::disconnectReasonToString(reason));
