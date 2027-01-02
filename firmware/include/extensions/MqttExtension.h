@@ -23,6 +23,8 @@ private:
 
     unsigned long lastMillis{0UL};
 
+    static inline bool discoverPending{false};
+
     static inline const std::string discoveryTopic{
         std::format("homeassistant/device/0x{:x}/config", ESP.getEfuseMac())};
 
@@ -31,6 +33,7 @@ private:
     void onHomeAssistant(JsonDocument &discovery, std::string topic, std::string unique) override;
     void transmit();
 
+    static void discover();
     static void onConnect(bool sessionPresent);
     static void onDisconnect(espMqttClientTypes::DisconnectReason reason);
     static void onMessage(const espMqttClientTypes::MessageProperties &properties, const char *topic,
@@ -44,7 +47,6 @@ public:
     static inline espMqttClient client{espMqttClientTypes::UseInternalTask::NO};
 
     void configure() override;
-    void begin() override;
     void handle() override;
 
     void disconnect();
