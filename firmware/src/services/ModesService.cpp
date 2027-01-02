@@ -20,15 +20,21 @@ void ModesService::configure()
 /**
  * @brief Initializes the active display mode.
  *
- * Selects a random mode after an abnormal reset; otherwise restores the persisted
- * mode when available and falls back to a random configured mode.
+ * Restores the persisted mode on a normal boot when available, and otherwise
+ * falls back to `DEFAULT_MODE` (when defined and enabled) or a random configured mode.
  */
 void ModesService::begin()
 {
     const esp_reset_reason_t reason{esp_reset_reason()};
     if (std::ranges::any_of(Device.resetAbnormalities, [&](esp_reset_reason_t _reason) { return _reason == reason; }))
     {
-        setMode(names[random(names.size())], false);
+#ifdef DEFAULT_MODE
+        setMode(DEFAULT_MODE, false);
+#endif // DEFAULT_MODE
+        if (mode == nullptr)
+        {
+            setMode(names[random(names.size())], false);
+        }
     }
     else
     {
@@ -44,6 +50,12 @@ void ModesService::begin()
             nvs_close(handle);
         }
     }
+#ifdef DEFAULT_MODE
+    if (mode == nullptr)
+    {
+        setMode(DEFAULT_MODE);
+    }
+#endif // DEFAULT_MODE
     if (mode == nullptr)
     {
         setMode(names[random(names.size())]);

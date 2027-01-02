@@ -40,6 +40,7 @@
 /**
  * Miscellaneous (optional)
  */
+// #define DEFAULT_MODE "Clock"
 // #define FRAME_RATE 72     // fps
 // #define PWM_DEPTH 10      // bit
 // #define WIFI_COUNTRY "01" // ISO 3166-1 alpha-2
