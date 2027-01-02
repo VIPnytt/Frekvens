@@ -107,6 +107,16 @@ void MqttExtension::handle()
         pending = false;
         transmit();
     }
+    if (client.disconnected() && WiFi.isConnected() && (lastMillis == 0UL || millis() - lastMillis > UINT16_MAX))
+    {
+        lastMillis = millis();
+        if (client.queueSize() > static_cast<size_t>(INT8_MAX))
+        {
+            client.clearQueue();
+            ESP_LOGD(name.data(), "queue dropped"); // NOLINT(cppcoreguidelines-pro-type-vararg,hicpp-vararg)
+        }
+        client.connect();
+    }
 }
 
 /**
