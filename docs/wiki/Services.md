@@ -1,6 +1,6 @@
 # ⚙️ Services
 
-[Connectivity](#-connectivity) | [Device](#️-device) | [Display](#-display) | [Temperature](#%EF%B8%8F-temperature) | [Time](#-time)
+[Connectivity](#-connectivity) | [Device](#️-device) | [Display](#-display) | [Modes](#️-modes) | [Temperature](#%EF%B8%8F-temperature) | [Time](#-time)
 
 ## 🌐 Connectivity
 
@@ -93,6 +93,18 @@ To manually lock the bit depth, define it in [secrets.h](https://github.com/VIPn
 
 ```h
 #define PWM_DEPTH 10 // bit
+```
+
+## 🎛️ Modes
+
+**Default mode:**
+
+Fallback mode used at boot when no persisted mode can be restored from NVS or after an abnormal reset. Falls back to a random enabled mode if unset or unavailable.
+
+Configure in [secrets.h](https://github.com/VIPnytt/Frekvens/blob/main/firmware/include/config/secrets.h):
+
+```h
+#define DEFAULT_MODE "Clock"
 ```
 
 ## 🌡️ Temperature
